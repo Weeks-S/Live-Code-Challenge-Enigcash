@@ -60,11 +60,11 @@ public class TransactionService {
         return null;
     }
 
-    public ArrayList<String[]> getByDescription(String description){
-        ArrayList<String[]> newList = new ArrayList<>();
+    public ArrayList<String> getByDescription(String description){
+        ArrayList<String> newList = new ArrayList<>();
         for (String[] transaction : FileService.getTransactions()){
             if (transaction[2].contains(description.trim())){
-                newList.add(new String[]{Arrays.toString(transaction)});
+                newList.add(Arrays.toString(transaction));
             }
         }
         if (newList.isEmpty())
@@ -80,11 +80,11 @@ public class TransactionService {
     }
 
     //Search by Date
-    public ArrayList<String[]> getListByDate(LocalDate localDate){
-        ArrayList<String[]> newList = new ArrayList<>();
+    public ArrayList<String> getListByDate(LocalDate localDate){
+        ArrayList<String> newList = new ArrayList<>();
         for(String[] transaction : FileService.getTransactions()){
-            if (LocalDate.parse(transaction[1]).isEqual(localDate)){
-                newList.add(new String[]{Arrays.toString(transaction)});
+            if (LocalDate.parse(transaction[1].trim()).isEqual(localDate)){
+                newList.add(Arrays.toString(transaction));
             }
         }
         if (newList.isEmpty())
@@ -94,11 +94,11 @@ public class TransactionService {
     }
 
     //Search by Amount
-    public ArrayList<String[]> getListByAmount(BigDecimal amount){
-        ArrayList<String[]> newList = new ArrayList<>();
+    public ArrayList<String> getListByAmount(String amount){
+        ArrayList<String> newList = new ArrayList<>();
         for(String[] transaction : FileService.getTransactions()){
-            if (new BigDecimal(transaction[3]).equals(amount)){
-                newList.add(new String[]{Arrays.toString(transaction)});
+            if (transaction[3].equals(amount)){
+                newList.add(Arrays.toString(transaction));
             }
         }
         if (newList.isEmpty())
@@ -108,39 +108,11 @@ public class TransactionService {
     }
 
     //Search by Type
-    public ArrayList<String[]> getListByType(String transactionType){
-        ArrayList<String[]> newList = new ArrayList<>();
+    public ArrayList<String> getListByType(Transaction.TransactionType transactionType){
+        ArrayList<String> newList = new ArrayList<>();
         for(String[] transaction : FileService.getTransactions()){
-            if (transaction[4].equalsIgnoreCase(transactionType)){
-                newList.add(new String[]{Arrays.toString(transaction)});
-            }
-        }
-        if (newList.isEmpty())
-            return null;
-        else
-            return newList;
-    }
-
-    //Search by Amount Less Than
-    public ArrayList<String[]> getAmountLessThan(BigDecimal amount){
-        ArrayList<String[]> newList = new ArrayList<>();
-        for(String[] transaction : FileService.getTransactions()){
-            if (new BigDecimal(transaction[3]).compareTo(amount) <= 0){
-                newList.add(new String[]{Arrays.toString(transaction)});
-            }
-        }
-        if (newList.isEmpty())
-            return null;
-        else
-            return newList;
-    }
-
-    //Search by Amount Greater Than
-    public ArrayList<String[]> getAmountGreaterThan(BigDecimal amount){
-        ArrayList<String[]> newList = new ArrayList<>();
-        for(String[] transaction : FileService.getTransactions()){
-            if (new BigDecimal(transaction[3]).compareTo(amount) >= 0){
-                newList.add(new String[]{Arrays.toString(transaction)});
+            if (transaction[transaction.length - 1].trim().equalsIgnoreCase(transactionType.toString())){
+                newList.add(Arrays.toString(transaction));
             }
         }
         if (newList.isEmpty())

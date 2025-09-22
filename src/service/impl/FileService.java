@@ -2,6 +2,7 @@ package service.impl;
 
 import java.io.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class FileService {
 
@@ -12,13 +13,13 @@ public class FileService {
     }
 
     static {
-        try (BufferedReader br = new BufferedReader(new FileReader(file))){
-            while (true){
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
+            while (true) {
                 String line = br.readLine();
                 if (line == null) break;
                 maxId++;
             }
-        } catch (IOException e){
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
@@ -38,7 +39,7 @@ public class FileService {
             }
         }
 
-        try(FileWriter fw = new FileWriter(file, true)) {
+        try (FileWriter fw = new FileWriter(file, true)) {
             fw.write(transaction.toCSV());
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -47,9 +48,9 @@ public class FileService {
 
     public static void read() {
         try (BufferedReader br = new BufferedReader(new FileReader(file))) {
-            while (true){
+            while (true) {
                 String line = br.readLine();
-                if(line == null){
+                if (line == null) {
                     break;
                 }
                 maxId++;
@@ -63,7 +64,7 @@ public class FileService {
     public static ArrayList<String[]> getTransactions() {
         String line;
         ArrayList<String[]> transactions = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(file))){
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             while ((line = br.readLine()) != null) {
                 String[] values = line.split(",");
                 transactions.add(values);
@@ -76,7 +77,5 @@ public class FileService {
 
     }
 
-    public static void main(String[] args) {
-        System.out.println(FileService.getTransactions());
-    }
 }
+
