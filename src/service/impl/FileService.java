@@ -1,11 +1,11 @@
 package service.impl;
 
-import model.Transaction;
-
 import java.io.*;
+import java.util.ArrayList;
 
 public class FileService {
-    File file = new File("data.csv");
+
+    private static File file = new File("data.csv");
     public static long maxId = 0;
 
     public FileService() {
@@ -34,7 +34,7 @@ public class FileService {
     }
 
     public static void read() {
-        try(BufferedReader br = new BufferedReader(new FileReader("data.csv"))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(file))) {
             while (true){
                 String line = br.readLine();
                 if(line == null){
@@ -46,5 +46,25 @@ public class FileService {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public static ArrayList<String[]> getTransactions() {
+        String line;
+        ArrayList<String[]> transactions = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(file))){
+            while ((line = br.readLine()) != null) {
+                String[] values = line.split(",");
+                transactions.add(values);
+            }
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return transactions;
+
+    }
+
+    public static void main(String[] args) {
+        System.out.println(FileService.getTransactions());
     }
 }

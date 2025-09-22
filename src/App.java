@@ -1,10 +1,7 @@
 import model.Expense;
 import model.Income;
-import model.Transaction;
 import service.impl.FileService;
 import service.impl.TransactionService;
-
-import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Scanner;
@@ -72,7 +69,6 @@ public class App {
             System.out.println("Amount :");
             BigDecimal amount = sc.nextBigDecimal();
             boolean exit = false;
-            Transaction.TransactionType type;
             sc.nextLine();
             while (!exit) {
                 System.out.println("Type : ");
@@ -114,11 +110,13 @@ public class App {
                 Scanner sc = new Scanner(System.in);
                 System.out.println("Choose the type of transaction you want to search: ");
                 System.out.println("1. Search by ID \n2. Search by Description\n3. Search by Amount\n4.Search by Type\n5. Search by Date\n6. Search by Amount Less Than\n7. Search by Amount Greater Than \n8. Exit");
+                System.out.println("Enter your choice: ");
                 int choice = sc.nextInt();
+                sc.nextLine();
                 switch (choice) {
                     case 1:
                         System.out.println("Please enter the ID of the transaction you want to search: ");
-                        int id = sc.nextInt();
+                        String id = sc.nextLine();
                         if (user.getByID(id) == null) {
                             System.out.println("Transaction not found!");
                         } else {
@@ -153,15 +151,15 @@ public class App {
                         String type = sc.nextLine();
                         if (type.trim().isEmpty()) System.out.println("Type is empty!");
                         if (type.trim().equalsIgnoreCase("in")) {
-                            if (user.getListByType(Transaction.TransactionType.IN).isEmpty())
+                            if (user.getListByType("in").isEmpty())
                                 System.out.println("Transaction not found!");
                             else
-                                System.out.println(user.getListByType(Transaction.TransactionType.IN));
+                                System.out.println(user.getListByType("IN"));
                         } else if (type.trim().equalsIgnoreCase("out")) {
-                            if (user.getListByType(Transaction.TransactionType.OUT).isEmpty())
+                            if (user.getListByType("Out").isEmpty())
                                 System.out.println("Transaction not found!");
                             else
-                                System.out.println(user.getListByType(Transaction.TransactionType.OUT));
+                                System.out.println(user.getListByType("Out"));
                         }
                         break;
 
