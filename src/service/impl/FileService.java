@@ -41,7 +41,7 @@ public class FileService {
                     break;
                 }
                 maxId++;
-                System.out.println(line);
+                System.out.println(line.replaceAll(",", " | "));
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
