@@ -10,11 +10,6 @@ public class Expense  extends Transaction{
         super.setId(BaseEntity.getId());
     }
 
-    public Expense(String description, BigDecimal amount) {
-        super(description, amount, TransactionType.OUT);
-        super.setId(BaseEntity.getId());
-    }
-
     public TransactionType getType(){
         return TransactionType.OUT;
     }
