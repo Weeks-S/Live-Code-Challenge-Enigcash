@@ -62,7 +62,7 @@ public class App {
             try {
                 date = LocalDate.parse(dateInput);
             } catch (Exception e) {
-                System.out.println("Invalid date format!");
+               throw new IllegalArgumentException("Invalid date!");
             }
             System.out.println("Description :");
             String description = sc.nextLine();

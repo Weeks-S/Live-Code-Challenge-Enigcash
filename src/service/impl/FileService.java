@@ -11,6 +11,18 @@ public class FileService {
     public FileService() {
     }
 
+    static {
+        try (BufferedReader br = new BufferedReader(new FileReader(file))){
+            while (true){
+                String line = br.readLine();
+                if (line == null) break;
+                maxId++;
+            }
+        } catch (IOException e){
+            throw new RuntimeException(e);
+        }
+    }
+
     public void create(TransactionService transaction) {
         if (!file.exists()) {
             try {

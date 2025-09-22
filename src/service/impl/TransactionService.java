@@ -1,5 +1,7 @@
 package service.impl;
 
+import model.Expense;
+import model.Income;
 import model.Transaction;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -8,7 +10,7 @@ import java.util.Arrays;
 
 public class TransactionService {
     private String transaction;
-    private ArrayList<Transaction> list = new ArrayList<>();
+    private ArrayList<String> list = new ArrayList<>();
     private BigDecimal balance = new BigDecimal(0);
 
 
@@ -32,17 +34,20 @@ public class TransactionService {
         this.setBalance(transaction.getType() == Transaction.TransactionType.IN ? balance.add(transaction.getAmount()) : balance.subtract(transaction.getAmount()));
 
         //Add the transaction to the list
-        this.transaction = transaction.toCSV() + "\n";
-        list.add(transaction);
+        list.add(transaction.toCSV().concat("\n"));
     }
 
     //toCSV for the file service
     public String toCSV(){
-        try{
-            return this.transaction;
+        String csv = "";
+        try {
+            for (String s : list) {
+                csv += s;
+            }
         }catch (Exception e){
-            return "id,date,description,amount,type\n";
+            csv = "id,date,description,amount,type\n";
         }
+        return csv;
     }
 
     //Search using ID

@@ -3,11 +3,9 @@ package model;
 import service.impl.FileService;
 
 public abstract class BaseEntity {
-    private static long nextId = 1;
+    private static long nextId = FileService.maxId;
 
     public static long getId() {
-        FileService.read();
-        nextId = FileService.maxId;
         return nextId++;
     }
 }
