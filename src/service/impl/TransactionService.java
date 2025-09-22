@@ -11,7 +11,7 @@ import java.util.ArrayList;
 public class TransactionService implements CsvPersistable {
     private Transaction transaction;
     private ArrayList<Transaction> list = new ArrayList<>();
-    private BigDecimal balance;
+    private BigDecimal balance = new BigDecimal(0);
 
 
     public TransactionService() {
@@ -40,7 +40,11 @@ public class TransactionService implements CsvPersistable {
 
     //toCSV for the file service
     public String toCSV(){
-        return this.transaction.toCSV();
+        try{
+            return this.transaction.toCSV();
+        }catch (Exception e){
+            return "id,date,description,amount,type\n";
+        }
     }
 
     //Search using ID
@@ -53,11 +57,11 @@ public class TransactionService implements CsvPersistable {
         return null;
     }
 
-    public ArrayList<Transaction> getByDescription(String description){
-        ArrayList<Transaction> newList = new ArrayList<>();
+    public ArrayList<String> getByDescription(String description){
+        ArrayList<String> newList = new ArrayList<>();
         for (Transaction transaction : list){
             if (transaction.getDescription().toLowerCase().contains(description.toLowerCase())){
-                newList.add(transaction);
+                newList.add(transaction.toString());
             }
         }
         if (newList.isEmpty())
@@ -70,16 +74,16 @@ public class TransactionService implements CsvPersistable {
     //Read All List
     public void getList(){
         for(Transaction transaction : list){
-            System.out.println("ID: " + transaction.getId() + " | Description: " + transaction.getDescription() + " | Date: " + transaction.getDate() + " | Amount: " + transaction.getAmount() + " | Type: " + transaction.getType() + "| Created At: " + BaseEntity.getTime());
+            System.out.println("ID: " + transaction.getId() + " | Description: " + transaction.getDescription() + " | Date: " + transaction.getDate() + " | Amount: " + transaction.getAmount() + " | Type: " + transaction.getType() + " | Created At: " + BaseEntity.getTime());
         }
     }
 
     //Search by Date
-    public ArrayList<Transaction> getListByDate(LocalDate localDate){
-        ArrayList<Transaction> newList = new ArrayList<>();
+    public ArrayList<String> getListByDate(LocalDate localDate){
+        ArrayList<String> newList = new ArrayList<>();
         for(Transaction transaction : list){
             if (transaction.getDate().isEqual(localDate)){
-                newList.add(transaction);
+                newList.add(transaction.toString());
             }
         }
         if (newList.isEmpty())
@@ -89,11 +93,11 @@ public class TransactionService implements CsvPersistable {
     }
 
     //Search by Amount
-    public ArrayList<Transaction> getListByAmount(BigDecimal amount){
-        ArrayList<Transaction> newList = new ArrayList<>();
+    public ArrayList<String> getListByAmount(BigDecimal amount){
+        ArrayList<String> newList = new ArrayList<>();
         for(Transaction transaction : list){
             if (transaction.getAmount().compareTo(amount) == 0){
-                newList.add(transaction);
+                newList.add(transaction.toString());
             }
         }
         if (newList.isEmpty())
@@ -103,11 +107,11 @@ public class TransactionService implements CsvPersistable {
     }
 
     //Search by Type
-    public ArrayList<Transaction> getListByType(Transaction.TransactionType transactionType){
-        ArrayList<Transaction> newList = new ArrayList<>();
+    public ArrayList<String> getListByType(Transaction.TransactionType transactionType){
+        ArrayList<String> newList = new ArrayList<>();
         for(Transaction transaction : list){
             if (transaction.getType() == transactionType){
-                newList.add(transaction);
+                newList.add(transaction.toString());
             }
         }
         if (newList.isEmpty())
@@ -117,11 +121,11 @@ public class TransactionService implements CsvPersistable {
     }
 
     //Search by Amount Less Than
-    public ArrayList<Transaction> getAmountLessThan(BigDecimal amount){
-        ArrayList<Transaction> newList = new ArrayList<>();
+    public ArrayList<String> getAmountLessThan(BigDecimal amount){
+        ArrayList<String> newList = new ArrayList<>();
         for(Transaction transaction : list){
             if (transaction.getAmount().compareTo(amount) <= 0){
-                newList.add(transaction);
+                newList.add(transaction.toString());
             }
         }
         if (newList.isEmpty())
@@ -131,11 +135,11 @@ public class TransactionService implements CsvPersistable {
     }
 
     //Search by Amount Greater Than
-    public ArrayList<Transaction> getAmountGreaterThan(BigDecimal amount){
-        ArrayList<Transaction> newList = new ArrayList<>();
+    public ArrayList<String> getAmountGreaterThan(BigDecimal amount){
+        ArrayList<String> newList = new ArrayList<>();
         for(Transaction transaction : list){
             if (transaction.getAmount().compareTo(amount) >= 0){
-                newList.add(transaction);
+                newList.add(transaction.toString());
             }
         }
         if (newList.isEmpty())
@@ -151,4 +155,6 @@ public class TransactionService implements CsvPersistable {
     public void setBalance(BigDecimal balance) {
         this.balance = balance;
     }
+
+
 }

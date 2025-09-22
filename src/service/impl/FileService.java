@@ -5,11 +5,9 @@ import model.Transaction;
 import java.io.*;
 
 public class FileService {
-    Transaction transaction;
     File file = new File("data.csv");
 
-    public FileService(TransactionService transaction) {
-        this.create(transaction);
+    public FileService() {
     }
 
     public void create(TransactionService transaction) {
@@ -26,7 +24,6 @@ public class FileService {
                 throw new RuntimeException(e);
             }
         }
-
 
         try(FileWriter fw = new FileWriter(file, true)) {
             fw.write(transaction.toCSV());

@@ -66,7 +66,17 @@ public abstract class Transaction implements CsvPersistable {
 
     @Override
     public String toCSV(){
-        return id + "," + date.toString() + "," + description + "," + amount.toString() + "," + type.toString();
+        return id + "," + date.toString() + "," + description + "," + amount.toString() + "," + type.toString() + "\n";
     };
 
+    @Override
+    public String toString() {
+        return "Transaction{" +
+                "id=" + id +
+                ", date=" + date +
+                ", description='" + description + '\'' +
+                ", amount=" + amount +
+                ", type=" + type +
+                '}';
+    }
 }

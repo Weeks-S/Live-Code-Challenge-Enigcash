@@ -1,6 +1,7 @@
 import model.Expense;
 import model.Income;
 import model.Transaction;
+import service.impl.FileService;
 import service.impl.TransactionService;
 
 import java.math.BigDecimal;
@@ -10,46 +11,55 @@ import java.util.Scanner;
 public class App {
     public static void main(String[] args) {
         TransactionService user = new TransactionService();
-        mainMenu(user);
+        FileService data = new FileService();
+        mainMenu(user, data);
     }
 
-    public static void mainMenu(TransactionService user) {
+    public static void mainMenu(TransactionService user, FileService data) {
         boolean exit = false;
         System.out.println("Welcome to Enigcash App!");
         while (!exit) {
-            System.out.println("Please choose from the following options: ");
-            System.out.println("1. Add Transaction \n2. Transaction History \n3. Search Transaction \n4. Balance \n5. Exit");
-            Scanner sc = new Scanner(System.in);
-            int choice = sc.nextInt();
-            switch (choice) {
-                case 1:
-                    addTransaction(user);
-                    break;
-                case 2:
-                    user.getList();
-                    break;
-                case 3:
-                    search(user);
-                    break;
-                case 4:
-                    System.out.println("Your Balance : Rp." + user.getBalance());
-                    break;
-                case 5:
-                    System.out.println("Bye!");
-                    exit = true;
-                    break;
+            try{
+                System.out.println("Please choose from the following options: ");
+                System.out.println("1. Add Transaction \n2. Transaction History \n3. Search Transaction \n4. Balance \n5. Exit");
+                Scanner sc = new Scanner(System.in);
+                int choice = sc.nextInt();
+                switch (choice) {
+                    case 1:
+                        addTransaction(user, data);
+                        break;
+                    case 2:
+                        user.getList();
+                        break;
+                    case 3:
+                        search(user);
+                        break;
+                    case 4:
+                        System.out.println("Your Balance : Rp." + user.getBalance());
+                        break;
+                    case 5:
+                        System.out.println("Bye!");
+                        exit = true;
+                        break;
 
+                }
+            }catch (Exception e){
+                System.out.println("Invalid input!");
             }
         }
     }
 
-    public static void addTransaction(TransactionService user) {
+    public static void addTransaction(TransactionService user, FileService data) {
         Scanner sc = new Scanner(System.in);
         System.out.println("Please Enter the Transaction Detail!");
         System.out.println("Date (Optional) : yyyy-mm-dd");
-        sc.nextLine();
         String dateInput = sc.nextLine();
-        LocalDate date = dateInput.isEmpty() ? LocalDate.now() : LocalDate.parse(dateInput);
+        LocalDate date = LocalDate.now();
+        try{
+            date = LocalDate.parse(dateInput);
+        } catch (Exception e){
+            System.out.println("Invalid date format!");
+        }
         System.out.println("Description :");
         String description = sc.nextLine();
         System.out.println("Amount :");
@@ -64,6 +74,7 @@ public class App {
                 case "in":
                     try{
                         user.create(new Income(date, description, amount));
+                        data.create(user);
                         System.out.println("Transaction successfully created!");
                     } catch (Exception e){
                         System.err.println(e.getMessage());
@@ -73,6 +84,7 @@ public class App {
                 case "out":
                     try {
                         user.create(new Expense(date, description, amount));
+                        data.create(user);
                         System.out.println("Transaction successfully created!");
                     } catch (Exception e){
                         System.err.println(e.getMessage());
