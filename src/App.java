@@ -22,8 +22,9 @@ public class App {
         while (!exit) {
             try{
                 System.out.println("Please choose from the following options: ");
-                System.out.println("1. Add Transaction \n2. Transaction History \n3. Search Transaction \n4. Balance \n5. Exit");
+                System.out.println("1. Add Transaction \n2. Transaction History \n3. Search Transaction \n4. Balance \n5. Save Transaction \n6. Exit \n");
                 Scanner sc = new Scanner(System.in);
+                System.out.print("Enter your choice: ");
                 int choice = sc.nextInt();
                 switch (choice) {
                     case 1:
@@ -39,6 +40,9 @@ public class App {
                         System.out.println("Your Balance : Rp." + user.getBalance());
                         break;
                     case 5:
+                        data.create(user);
+                        break;
+                    case 6:
                         System.out.println("Bye!");
                         exit = true;
                         break;
@@ -53,6 +57,7 @@ public class App {
     public static void addTransaction(TransactionService user, FileService data) {
         try {
             Scanner sc = new Scanner(System.in);
+            System.out.println(lineBreaker());
             System.out.println("Please Enter the Transaction Detail!");
             System.out.println("Date (Optional) : yyyy-mm-dd");
             String dateInput = sc.nextLine();
@@ -76,7 +81,6 @@ public class App {
                     case "in":
                         try {
                             user.create(new Income(date, description, amount));
-                            data.create(user);
                             System.out.println("Transaction successfully created!");
                         } catch (Exception e) {
                             System.err.println(e.getMessage());
@@ -105,6 +109,7 @@ public class App {
     public static void search(TransactionService user) {
         boolean exit = false;
         while (!exit) {
+            System.out.println(lineBreaker());
             try {
                 Scanner sc = new Scanner(System.in);
                 System.out.println("Choose the type of transaction you want to search: ");
@@ -217,5 +222,8 @@ public class App {
                 System.out.println("Invalid input!");
             }
         }
+    }
+    public static String lineBreaker(){
+        return "===============================================================================================================";
     }
 }

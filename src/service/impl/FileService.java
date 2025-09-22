@@ -6,6 +6,7 @@ import java.io.*;
 
 public class FileService {
     File file = new File("data.csv");
+    public static long maxId = 0;
 
     public FileService() {
     }
@@ -32,13 +33,14 @@ public class FileService {
         }
     }
 
-    public void read(TransactionService transaction) {
-        try(BufferedReader br = new BufferedReader(new FileReader(file))) {
+    public static void read() {
+        try(BufferedReader br = new BufferedReader(new FileReader("data.csv"))) {
             while (true){
                 String line = br.readLine();
                 if(line == null){
                     break;
                 }
+                maxId++;
                 System.out.println(line);
             }
         } catch (IOException e) {

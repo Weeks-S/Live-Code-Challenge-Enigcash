@@ -1,10 +1,11 @@
 package model;
 
-import java.time.LocalDateTime;
+import service.impl.FileService;
+
 import java.time.LocalTime;
 
 public abstract class BaseEntity {
-    private static long id = 1;
+    private static long nextId = 1;
     private static LocalTime createdAt = LocalTime.now();
 
     public static LocalTime getTime() {
@@ -12,6 +13,8 @@ public abstract class BaseEntity {
     }
 
     public static long getId() {
-        return id++;
+        FileService.read();
+        nextId = FileService.maxId + 1;
+        return nextId++;
     }
 }

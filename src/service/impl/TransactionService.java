@@ -8,8 +8,8 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class TransactionService implements CsvPersistable {
-    private Transaction transaction;
+public class TransactionService {
+    private String transaction;
     private ArrayList<Transaction> list = new ArrayList<>();
     private BigDecimal balance = new BigDecimal(0);
 
@@ -34,14 +34,14 @@ public class TransactionService implements CsvPersistable {
         this.setBalance(transaction.getType() == Transaction.TransactionType.IN ? balance.add(transaction.getAmount()) : balance.subtract(transaction.getAmount()));
 
         //Add the transaction to the list
-        this.transaction = transaction;
+        this.transaction = transaction.toCSV() + "\n";
         list.add(transaction);
     }
 
     //toCSV for the file service
     public String toCSV(){
         try{
-            return this.transaction.toCSV();
+            return this.transaction;
         }catch (Exception e){
             return "id,date,description,amount,type\n";
         }
@@ -73,9 +73,7 @@ public class TransactionService implements CsvPersistable {
 
     //Read All List
     public void getList(){
-        for(Transaction transaction : list){
-            System.out.println("ID: " + transaction.getId() + " | Description: " + transaction.getDescription() + " | Date: " + transaction.getDate() + " | Amount: " + transaction.getAmount() + " | Type: " + transaction.getType() + " | Created At: " + BaseEntity.getTime());
-        }
+        FileService.read();
     }
 
     //Search by Date
