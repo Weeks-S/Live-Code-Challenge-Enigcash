@@ -79,20 +79,6 @@ public class TransactionService {
         FileService.read();
     }
 
-    //Search by Date
-    public ArrayList<String> getListByDate(LocalDate localDate){
-        ArrayList<String> newList = new ArrayList<>();
-        for(String[] transaction : FileService.getTransactions()){
-            if (LocalDate.parse(transaction[1].trim()).isEqual(localDate)){
-                newList.add(Arrays.toString(transaction));
-            }
-        }
-        if (newList.isEmpty())
-            return null;
-        else
-            return newList;
-    }
-
     //Search by Amount
     public ArrayList<String> getListByAmount(String amount){
         ArrayList<String> newList = new ArrayList<>();

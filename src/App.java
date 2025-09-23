@@ -116,7 +116,7 @@ public class App {
             try {
                 Scanner sc = new Scanner(System.in);
                 System.out.println("Choose the type of transaction you want to search: ");
-                System.out.println("1. Search by ID \n2. Search by Description\n3. Search by Amount\n4. Search by Type\n5. Search by Date\n6. Exit");
+                System.out.println("1. Search by ID \n2. Search by Description\n3. Search by Amount\n4. Search by Type\n5. Exit");
                 System.out.println("Enter your choice: ");
                 int choice = sc.nextInt();
                 sc.nextLine();
@@ -170,26 +170,6 @@ public class App {
                         break;
 
                     case 5:
-                        System.out.println("Please enter the date of transaction you want to search: ");
-                        System.out.print("Enter Year : ");
-                        int yearInput = sc.nextInt();
-                        System.out.print("Enter Month : ");
-                        int monthInput = sc.nextInt();
-                        System.out.print("Enter Day : ");
-                        int dayInput = sc.nextInt();
-                            try {
-                                LocalDate date = LocalDate.of(yearInput, monthInput, dayInput);
-                                if (user.getListByDate(date).isEmpty()) {
-                                    System.out.println("Transaction not found!");
-                                } else
-                                    System.out.println(user.getListByDate(date));
-                            } catch (Exception e) {
-                                e.printStackTrace();
-                                System.err.println("Invalid date!");
-                            }
-                        break;
-
-                    case 6:
                         exit = true;
                         break;
 
