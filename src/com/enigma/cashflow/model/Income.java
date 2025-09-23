@@ -1,4 +1,4 @@
-package model;
+package com.enigma.cashflow.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

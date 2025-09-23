@@ -1,6 +1,6 @@
-package model;
+package com.enigma.cashflow.model;
 
-import service.CsvPersistable;
+import com.enigma.cashflow.service.CsvPersistable;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

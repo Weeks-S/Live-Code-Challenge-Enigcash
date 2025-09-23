@@ -1,8 +1,10 @@
-import model.Expense;
-import model.Income;
-import model.Transaction;
-import service.impl.FileService;
-import service.impl.TransactionService;
+package com.enigma.cashflow;
+
+import com.enigma.cashflow.model.Expense;
+import com.enigma.cashflow.model.Income;
+import com.enigma.cashflow.model.Transaction;
+import com.enigma.cashflow.service.impl.FileService;
+import com.enigma.cashflow.service.impl.TransactionService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Scanner;

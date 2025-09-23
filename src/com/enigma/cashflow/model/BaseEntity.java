@@ -1,6 +1,6 @@
-package model;
+package com.enigma.cashflow.model;
 
-import service.impl.FileService;
+import com.enigma.cashflow.service.impl.FileService;
 
 public abstract class BaseEntity {
     private static long nextId = FileService.maxId;

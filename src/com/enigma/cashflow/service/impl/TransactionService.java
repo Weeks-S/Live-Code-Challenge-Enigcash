@@ -1,10 +1,7 @@
-package service.impl;
+package com.enigma.cashflow.service.impl;
 
-import model.Expense;
-import model.Income;
-import model.Transaction;
+import com.enigma.cashflow.model.Transaction;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 
@@ -37,7 +34,7 @@ public class TransactionService {
         list.add(transaction.toCSV().concat("\n"));
     }
 
-    //toCSV for the file service
+    //toCSV for the file com.enigma.cashflow.service
     public String toCSV(){
         String csv = "";
         try {
