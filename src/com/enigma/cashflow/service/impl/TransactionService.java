@@ -10,6 +10,21 @@ public class TransactionService {
     private ArrayList<String> list = new ArrayList<>();
     private BigDecimal balance = new BigDecimal(0);
 
+    {
+        ArrayList<String[]> getBal = FileService.getTransactions();
+        BigDecimal startingBal = new BigDecimal(0);
+        for(int i=1;i<getBal.size();i++){
+            BigDecimal amount = new BigDecimal(getBal.get(i)[3]);
+            if(getBal.get(i)[4].equalsIgnoreCase("in")){
+                startingBal = startingBal.add(amount);
+            }
+            if(getBal.get(i)[4].equalsIgnoreCase("out")){
+                startingBal = startingBal.subtract(amount);
+            }
+        }
+        this.setBalance(startingBal);
+    }
+
 
     public TransactionService() {
     }

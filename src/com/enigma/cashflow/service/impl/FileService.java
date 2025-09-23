@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 public class FileService {
 
-    private static File file = new File("data.csv");
+    private static File file = new File("src/com/enigma/cashflow/data.csv");
     public static long maxId = 0;
 
     public FileService() {
